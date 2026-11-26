@@ -162,6 +162,15 @@ footer.strip{background:#f0ecdc}
 .ff textarea,.ff input{width:100%;border:1px solid var(--line2);border-radius:8px;padding:10px;font:14px var(--sans);background:#fff;color:#141418}
 @media (max-width:1000px){.pgrid,.fsteps{grid-template-columns:repeat(2,1fr)}.pc{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}.fform,.tracks{grid-template-columns:1fr}}
 .heroimg video{display:block;width:100%;height:auto;aspect-ratio:1980/1002;background:#0b0b0d}.heroimg{margin:40px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 70px -40px rgba(20,20,24,.55);background:#0b0b0d}.heroimg img{display:block;width:100%;height:auto}
+.reg{position:fixed;inset:0;z-index:60;background:rgba(20,20,24,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.reg[hidden]{display:none}
+.regcard{position:relative;width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:26px 26px 22px;box-shadow:0 40px 90px -40px rgba(20,20,24,.6)}
+.regcard h3{font:500 30px/1.1 var(--sans);letter-spacing:-.03em;margin:8px 0 6px}.regcard .lead2{color:var(--ash);margin:0 0 16px}
+.regx{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--ash)}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rg .full{grid-column:1/-1}
+.rg label span{display:block;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mist);margin-bottom:5px}
+.rg input,.rg select,.rg textarea{width:100%;border:1px solid var(--line2);border-radius:8px;padding:10px;font:14px var(--sans);background:#fff;color:#141418}
+@media (max-width:700px){.rg{grid-template-columns:1fr}}
+.note:empty{display:none}
 </style>
 </head>
 <body>
@@ -171,7 +180,7 @@ footer.strip{background:#f0ecdc}
   <div class="sp"></div>
   <span class="who" id="who"><span class="d"></span><span id="whoT"></span></span>
   <button class="btn" id="lang" type="button">中文</button>
-  <a class="btn w" href="https://claude.ai/artifact/TVEKYp88VSxCvDD91J85Pi" target="_blank" rel="noopener" data-t="Open the studio|打开工作室"></a>
+  <a class="btn w" href="#register" data-reg="demo" data-t="Register interest|登记意向"></a>
 </nav>
 
 <canvas id="stars"></canvas>
@@ -180,9 +189,9 @@ footer.strip{background:#f0ecdc}
     <div><div class="eyebrow" data-t="Invariant Geometric Capture & Cryptographic Audit Tensor|不变几何捕获与密码审计张量"></div>
       <h1 data-t="Physical AGI safety for critical infrastructure.|面向关键基础设施的物理 AGI 安全。"></h1></div>
     <div><p class="sub" data-t="Computer vision sees the site. Law becomes geometry. Every machine action is checked against it before it happens, aligned across every dimension that matters, and signed after.|计算机视觉看见场地。法律成为几何。每一个机器动作在发生前都据此检查，在所有关键维度上对齐，并在发生后签名。"></p>
-      <div class="row"><a class="btn w" href="https://claude.ai/artifact/TVEKYp88VSxCvDD91J85Pi" target="_blank" rel="noopener" data-t="Run the studio|运行工作室"></a><a class="btn" href="#partner" data-t="Partner with us|与我们合作"></a></div></div>
+      <div class="row"><a class="btn w" href="#register" data-reg="demo" data-t="Request a demo|预约演示"></a><a class="btn" href="#partner" data-t="Partner with us|与我们合作"></a></div></div>
   </div>
-  <figure class="heroimg"><a href="https://claude.ai/artifact/TVEKYp88VSxCvDD91J85Pi" target="_blank" rel="noopener"><video id="heroVid" src="media/hero-studio.mp4" poster="media/hero-studio-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="ÉTÈ studio: the lawful space at a port berth turning in 3D while the run plays from 8 to 60 seconds"></video></a></figure>
+  <figure class="heroimg"><a href="#register" data-reg="demo" title="Request a demo"><video id="heroVid" src="media/hero-studio.mp4" poster="media/hero-studio-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="ÉTÈ studio: the lawful space at a port berth turning in 3D while the run plays from 8 to 60 seconds"></video></a></figure>
 
   <div class="metrics">
     <div><b>&lt; 1 µs</b><span data-t="per position check|每次位置检查"></span><span class="src" data-t="MEASURED · BROWSER|实测 · 浏览器"></span></div>
@@ -254,7 +263,7 @@ footer.strip{background:#f0ecdc}
 
 <section id="principles"><div class="wrap">
   <div class="sh"><div><div class="eyebrow" data-t="Principles|原理"></div><h2 data-t="Eight steps, each computed on a real run.|八个步骤，每一步都在真实运行上计算。"></h2></div>
-    <p data-t="Open the Principles tab in the studio to compute every step on the site in front of you: the rotation test, the distance to the law, the certified gaps, the proof length.|打开工作室的“原理”标签，在眼前的场地上计算每一步：旋转检验、到法律的距离、被证明的间隙、证明长度。"></p></div>
+    <p data-t="Each step runs on a live site in the ÉTÈ studio. Register interest for a guided session with your own site or framework.|每一步都在 ÉTÈ 工作室的真实场地上运行。登记意向，即可预约以你自己的场地或框架进行的导览。"></p></div>
   <div class="pgrid"><div class="pc"><span class="n">01</span><h4 data-t="Collide|碰撞"></h4><p data-t="Crisis first. The first layer is the collision, not perception: the moment a thing meets a rule.|危机优先。第一层是碰撞而非感知：事物与规则相遇的那一刻。"></p><code>first k : min φᵢ(x_k) < 0</code></div><div class="pc"><span class="n">02</span><h4 data-t="Rotate and slide|旋转与滑动"></h4><p data-t="The basic moves of change. Turn and slide the whole site and every verdict stays the same. Rotations, like quaternions, do not commute.|变化的基本动作。旋转并平移整个场地，每个判定保持不变。旋转与四元数一样不可交换。"></p><code>v(g·x) = v(x), g ∈ SE(3) · q₁q₂ ≠ q₂q₁</code></div><div class="pc"><span class="n">03</span><h4 data-t="Measure|度量"></h4><p data-t="A run is one vector. With an inner product and completeness it lives in a Hilbert space, where its distance to the lawful set is one number.|一次运行就是一个向量。有了内积与完备性，它位于希尔伯特空间，到合法集合的距离是一个数。"></p><code>d(c, lawful) = ‖min(c,0)‖₂</code></div><div class="pc"><span class="n">04</span><h4 data-t="Continue|延拓"></h4><p data-t="Analytic continuation is one and only. What matters is what makes the answer unique: a fixed rule pack, fixed inputs, a fixed rule.|解析延拓唯一。重要的是使答案唯一的条件：固定规则包、固定输入、固定规则。"></p><code>H(rules, inputs) → H(verdicts)</code></div><div class="pc"><span class="n">05</span><h4 data-t="Couple|耦合"></h4><p data-t="Like a complex value holding two coordinates, the tensor field couples input space, what a machine senses, to output space, what it does.|如同复数包含两个坐标，张量场把输入空间（机器所感知）与输出空间（机器所执行）耦合。"></p><code>M = Σ s w uuᵀ/(φ²+ε)</code></div><div class="pc"><span class="n">06</span><h4 data-t="Sample|采样"></h4><p data-t="Even steps, then proof: clearance changes no faster than distance, and where the bound is short the step halves again, a geometric progression.|等步长，再证明：净距变化不快于距离；下界不足处步长再减半，构成等比数列。"></p><code>φ ≥ ½(φ₀+φ₁−L−ṙΔt) · Δt, Δt/2, Δt/4…</code></div><div class="pc"><span class="n">07</span><h4 data-t="Differentiate|微分"></h4><p data-t="The gradient points to the nearest lawful direction. Classifying into PASS, ESCALATE and BLOCK comes after, and stays open to debate.|梯度指向最近的合法方向。归类为通过、升级、阻断在其之后，并保持可争议。"></p><code>∇φ, ‖∇φ‖ = 1 · v = classify(φ, band)</code></div><div class="pc"><span class="n">08</span><h4 data-t="Seal|封存"></h4><p data-t="Logarithms turn multiplication into addition: double the record and each proof grows by one hash.|对数把乘法变为加法：记录翻倍，每个证明只多一个哈希。"></p><code>proof = ⌈log₂ n⌉ hashes</code></div></div>
   <p class="note" style="margin-top:16px" data-t="Narrative for a new AGI model: collision before perception, geometry before classification, a record before trust. Humour, the one thing it may never reach, is kept for people.|新 AGI 模型的叙事：碰撞先于感知，几何先于分类，记录先于信任。幽默，它也许永远达不到的东西，留给人。"></p>
 </div></section>
@@ -297,7 +306,7 @@ footer.strip{background:#f0ecdc}
 </div></section>
 <section id="partner" style="padding-bottom:110px"><div class="wrap">
   <div class="sh"><div><div class="eyebrow" data-t="Partner with us|与我们合作"></div><h2 data-t="Bring your site, your sensors and your rules.|带来你的场地、传感器与规则。"></h2></div>
-    <p data-t="You keep your models and your data. We add the lawful geometry, the alignment checks and the signed record.|你保留你的模型与数据。我们加入合法几何、对齐检查与签名记录。"></p></div>
+    <p data-t="You keep your models and your data. We add the lawful geometry, the alignment checks and the signed record.|你保留你的模型与数据。我们加入合法几何、对齐检查与签名记录。"></p><div class="row" style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><a class="btn w" href="#register" data-reg="pilot" data-t="Request a pilot|申请试点"></a><a class="btn" href="#register" data-reg="partnership" data-t="Talk partnership|洽谈合作"></a></div></div>
   <div class="routes">
     <div><b data-t="Ports and logistics|港口与物流"></b><span data-t="Cranes, AGVs and vessels in shared space|共享空间中的起重机、AGV 与船舶"></span></div>
     <div><b data-t="Data centres and energy|数据中心与能源"></b><span data-t="Siting, setbacks, water and carbon|选址、退距、水与碳"></span></div>
@@ -308,11 +317,37 @@ footer.strip{background:#f0ecdc}
 </div></section>
 
 <section id="download"><div class="wrap">
-  <div class="sh"><div><div class="eyebrow" data-t="Download|下载"></div><h2 data-t="Verify it yourself.|亲自核验。"></h2></div><p data-t="Rule pack, signed evidence, the RISC-V kernel and its measurements, and the Grasshopper bridge.|规则包、签名证据、RISC-V 内核及其实测数据，以及 Grasshopper 桥接。"></p></div>
+  <div class="sh"><div><div class="eyebrow" data-t="Download|下载"></div><h2 data-t="Verify it yourself.|亲自核验。"></h2></div><p data-t="A sample rule pack, a signed evidence bundle you can verify, measured kernel figures and the Grasshopper bridge. The studio itself is available through a pilot or a demo.|示例规则包、可核验的签名证据包、内核实测数据与 Grasshopper 桥接。工作室本身通过试点或演示提供。"></p></div>
   <div class="dl" id="dl"></div>
 </div></section>
 
 <footer class="strip"><div class="wrap" style="border-top:0"><span>ÉTÈ SPATIAL LTD · COMPANY NO. 17556437 · REGISTERED IN ENGLAND AND WALES · <a href="mailto:partnership@etespatial.com">PARTNERSHIP@ETESPATIAL.COM</a></span><span data-t="VERDICTS FROM FIXED GEOMETRIC RULES · ILLUSTRATIVE INPUTS LABELLED|判定来自固定几何规则 · 示意输入均有标注"></span></div></footer>
+<div class="reg" id="register" hidden><div class="regcard" role="dialog" aria-modal="true" aria-labelledby="regH">
+  <button type="button" class="regx" id="regX" aria-label="Close">×</button>
+  <div class="eyebrow" data-t="Register interest|登记意向"></div>
+  <h3 id="regH" data-t="Tell us what you want to make safe.|告诉我们你想让什么更安全。"></h3>
+  <p class="lead2" data-t="We run demos and pilots on your own site, data or framework. We reply within a few working days.|我们以你自己的场地、数据或框架进行演示与试点。我们会在几个工作日内回复。"></p>
+  <div class="rg">
+    <label><span data-t="Name|姓名"></span><input id="rName" maxlength="80" autocomplete="name"></label>
+    <label><span data-t="Email|邮箱"></span><input id="rEmail" type="email" maxlength="120" autocomplete="email"></label>
+    <label><span data-t="Organisation|机构"></span><input id="rOrg" maxlength="120" autocomplete="organization"></label>
+    <label><span data-t="You are|你是"></span><select id="rRole">
+      <option value="Policy or government" data-t="Policy or government|政策或政府"></option>
+      <option value="Port, infrastructure or energy operator" data-t="Port, infrastructure or energy operator|港口、基础设施或能源运营方"></option>
+      <option value="Robotics or AI copilot company" data-t="Robotics or AI copilot company|机器人或 AI 副驾驶公司"></option>
+      <option value="Research or fellowship" data-t="Research or fellowship|研究或研究员计划"></option>
+      <option value="Investor or funder" data-t="Investor or funder|投资方或资助方"></option>
+      <option value="Other" data-t="Other|其他"></option></select></label>
+    <label><span data-t="Interested in|感兴趣的是"></span><select id="rWhat">
+      <option value="demo" data-t="A demo of the studio|工作室演示"></option>
+      <option value="pilot" data-t="A pilot on our site|在我们场地的试点"></option>
+      <option value="partnership" data-t="A partnership|合作"></option>
+      <option value="framework" data-t="Turning our framework into geometry|把我们的框架转化为几何"></option>
+      <option value="updates" data-t="Updates only|仅接收动态"></option></select></label>
+    <label class="full"><span data-t="Your site, data or question|你的场地、数据或问题"></span><textarea id="rMsg" rows="3" maxlength="1500"></textarea></label>
+  </div>
+  <div class="row" style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap"><button type="button" class="btn w" id="rSend" data-t="Send|发送"></button><span class="note" id="rNote" style="margin:0"></span></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -336,13 +371,9 @@ const Q=[
  {id:'chip-512', site:['RISC-V kernel','RISC-V 内核'], q:['With 512-bit vectors, does a RISC-V chip check a position in under 5 instructions?','使用 512 位向量时，RISC-V 芯片能否以少于 5 条指令完成一次位置检查？'], a:1, why:['Yes. 3.31 instructions per position, measured in emulation (scalar: 155.64).','是。每个位置 3.31 条指令，模拟器实测（标量：155.64）。']}
 ];
 const DL=[
- ['files/ete-studio-offline.html',['Coupling Space Studio · offline','耦合空间工作室 · 离线版'],['The whole studio in one file: open it in any browser, no install, no network','整个工作室为单一文件：任何浏览器打开即用，无需安装或网络']],
  ['files/ete-rulepack-campus.json',['Rule pack · Uganda campus','规则包 · 乌干达园区'],['Every zone, setback and citation as data','所有分区、退距与引用，以数据形式']],
- ['files/ete-evidence-campus-sample.json',['Signed evidence bundle','签名证据包'],['Salted commitments, Merkle root, ECDSA signature','加盐承诺、Merkle 根、ECDSA 签名']],
- ['files/ete_sdf_rvv.c.txt',['RISC-V vector kernel (C)','RISC-V 向量内核（C）'],['The verdict core, scalar and RVV 1.0','判定核心，标量与 RVV 1.0']],
- ['files/rvv_measured_instruction_counts.csv',['Measured instruction counts','实测指令数'],['QEMU, VLEN 128 to 1024; instructions, not cycles','QEMU，VLEN 128 至 1024；指令数而非周期']],
- ['files/ete_se.py.txt',['gem5 configuration','gem5 配置'],['Run the kernel on a simulated RISC-V core','在模拟 RISC-V 核上运行内核']],
- ['files/run_sweep.sh.txt',['gem5 sweep script','gem5 扫描脚本'],['Cycles across vector lengths and core types','跨向量长度与核类型的周期数']],
+ ['files/ete-evidence-campus-sample.json',['Signed evidence bundle','签名证据包'],['Salted commitments, Merkle root, ECDSA signature: check it yourself','加盐承诺、Merkle 根、ECDSA 签名：可自行核验']],
+ ['files/rvv_measured_instruction_counts.csv',['Measured instruction counts','实测指令数'],['RISC-V, VLEN 128 to 1024, measured in emulation','RISC-V，VLEN 128 至 1024，模拟器实测']],
  ['files/ete_grasshopper_export.py.txt',['Grasshopper exporter','Grasshopper 导出器'],['Rhino curves and rule attributes to GeoJSON','Rhino 曲线与规则属性导出为 GeoJSON']]
 ];
 
@@ -480,6 +511,22 @@ function applyLang(){ document.documentElement.lang=LANG==='zh'?'zh':'en';
   $('lang').textContent=LANG==='zh'?'EN':'中文'; renderQs(); renderSide(); renderDl(); renderWho(); }
 $('lang').onclick=()=>{ LANG=LANG==='zh'?'en':'zh'; try{ localStorage.setItem('ete-site-lang',LANG); }catch(e){} applyLang(); };
 (()=>{ const v=document.getElementById('heroVid'); if (!v) return; if (innerWidth<900) v.src='media/hero-studio-1200.mp4'; if (matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); } })();
+
+/* Paste a Tally link for interest registrations here (optional). Empty means the form sends a prefilled email. */
+const TALLY_INTEREST_URL='';
+function openReg(what){ const m=$('register'); m.hidden=false; if (what) $('rWhat').value=what; $('rNote').textContent=''; setTimeout(()=>$('rName').focus(),30); }
+function closeReg(){ $('register').hidden=true; if (location.hash==='#register') history.replaceState(null,'',location.pathname+location.search); }
+document.querySelectorAll('[data-reg]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); openReg(a.dataset.reg); }));
+$('regX').onclick=closeReg; $('register').addEventListener('click',e=>{ if (e.target.id==='register') closeReg(); }); addEventListener('keydown',e=>{ if (e.key==='Escape' && !$('register').hidden) closeReg(); });
+if (location.hash==='#register') openReg('demo');
+$('rSend').onclick=async()=>{ const v=id=>$(id).value.trim(), note=$('rNote');
+  const r={name:v('rName'), email:v('rEmail'), org:v('rOrg'), role:$('rRole').value, what:$('rWhat').value, msg:v('rMsg'), t:Date.now()};
+  if (!r.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email)){ note.textContent=T('Please add your name and a valid email.','请填写姓名与有效邮箱。'); return; }
+  if (DB && UID){ try{ await DB.doc('interest/'+UID).set(r); note.textContent=T('Thank you. We have your details and will be in touch.','谢谢。我们已收到你的信息，会尽快联系。'); return; }catch(e){} }
+  if (TALLY_INTEREST_URL){ const u=new URL(TALLY_INTEREST_URL); for (const k of ['name','email','org','role','what']) if (r[k]) u.searchParams.set(k,r[k]); if (r.msg) u.searchParams.set('msg',r.msg.slice(0,500)); window.open(u.toString(),'_blank','noopener'); note.textContent=T('The form opened in a new tab with your details filled in.','表单已在新标签页打开，并已填入你的信息。'); return; }
+  const body=`Name: ${r.name}\nEmail: ${r.email}\nOrganisation: ${r.org}\nI am: ${r.role}\nInterested in: ${r.what}\n\n${r.msg}`;
+  location.href='mailto:partnership@etespatial.com?subject='+encodeURIComponent('Interest: ÉTÈ Spatial ('+r.what+')')+'&body='+encodeURIComponent(body);
+  note.textContent=T('Your email app opened with everything filled in. If nothing opened, write to partnership@etespatial.com.','你的邮件应用已打开并填好内容。如未打开，请写信至 partnership@etespatial.com。'); };
 applyLang();
 </script>
 </body>
