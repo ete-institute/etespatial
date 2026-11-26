@@ -1,0 +1,43 @@
+/* Signed distance from N poses to one polygon zone: the core of every ÉTÈ verdict.
+   Scalar reference and an RVV 1.0 version vectorised across poses. Negative = inside. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <riscv_vector.h>
+
+static void sdf_scalar(const float*px,const float*py,float*out,int n,const float*ex,const float*ey,int k){
+  for(int i=0;i<n;i++){ float x=px[i],y=py[i],d=1e30f; int in=0;
+    for(int a=0,b=k-1;a<k;b=a++){ float ax=ex[b],ay=ey[b],bx=ex[a],by=ey[a],dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;
+      float t=((x-ax)*dx+(y-ay)*dy)/L2; t=t<0?0:(t>1?1:t); float qx=ax+t*dx-x,qy=ay+t*dy-y; float dd=qx*qx+qy*qy; if(dd<d)d=dd;
+      if(((ay>y)!=(by>y)) && (x < dx*(y-ay)/dy+ax)) in^=1; }
+    out[i]= in? -sqrtf(d): sqrtf(d); } }
+
+static void sdf_rvv(const float*px,const float*py,float*out,int n,const float*ex,const float*ey,int k){
+  for(size_t i=0,vl;i<(size_t)n;i+=vl){ vl=__riscv_vsetvl_e32m4(n-i);
+    vfloat32m4_t x=__riscv_vle32_v_f32m4(px+i,vl), y=__riscv_vle32_v_f32m4(py+i,vl), d=__riscv_vfmv_v_f_f32m4(1e30f,vl);
+    vbool8_t in=__riscv_vmxor_mm_b8(__riscv_vmclr_m_b8(vl),__riscv_vmclr_m_b8(vl),vl);
+    for(int a=0,b=k-1;a<k;b=a++){ float ax=ex[b],ay=ey[b],bx=ex[a],by=ey[a],dx=bx-ax,dy=by-ay,iL2=1.0f/(dx*dx+dy*dy);
+      vfloat32m4_t rx=__riscv_vfsub_vf_f32m4(x,ax,vl), ry=__riscv_vfsub_vf_f32m4(y,ay,vl);
+      vfloat32m4_t t=__riscv_vfmul_vf_f32m4(__riscv_vfmacc_vf_f32m4(__riscv_vfmul_vf_f32m4(rx,dx,vl),dy,ry,vl),iL2,vl);
+      t=__riscv_vfmin_vf_f32m4(__riscv_vfmax_vf_f32m4(t,0.f,vl),1.f,vl);
+      vfloat32m4_t qx=__riscv_vfsub_vv_f32m4(__riscv_vfmul_vf_f32m4(t,dx,vl),rx,vl), qy=__riscv_vfsub_vv_f32m4(__riscv_vfmul_vf_f32m4(t,dy,vl),ry,vl);
+      vfloat32m4_t dd=__riscv_vfmacc_vv_f32m4(__riscv_vfmul_vv_f32m4(qx,qx,vl),qy,qy,vl); d=__riscv_vfmin_vv_f32m4(d,dd,vl);
+      if(dy!=0.f){ vbool8_t c1=__riscv_vmfgt_vf_f32m4_b8(y,ay,vl)/*ay<y*/, c2=__riscv_vmflt_vf_f32m4_b8(y,by,vl)/*y<by*/;
+        /* (ay>y)!=(by>y)  ==  (y<ay) xor (y<by) */
+        vbool8_t s1=__riscv_vmflt_vf_f32m4_b8(y,ay,vl), s2=__riscv_vmflt_vf_f32m4_b8(y,by,vl); vbool8_t straddle=__riscv_vmxor_mm_b8(s1,s2,vl); (void)c1;(void)c2;
+        vfloat32m4_t xi=__riscv_vfadd_vf_f32m4(__riscv_vfmul_vf_f32m4(ry,dx/dy,vl),ax,vl);
+        vbool8_t left=__riscv_vmflt_vv_f32m4_b8(x,xi,vl); in=__riscv_vmxor_mm_b8(in,__riscv_vmand_mm_b8(straddle,left,vl),vl); } }
+    vfloat32m4_t s=__riscv_vfsqrt_v_f32m4(d,vl); s=__riscv_vfneg_v_f32m4_m(in,s,vl);
+    __riscv_vse32_v_f32m4(out+i,s,vl); } }
+
+int main(int argc,char**argv){
+  int n=argc>1?atoi(argv[1]):1000, mode=argc>2?atoi(argv[2]):2;   /* mode 0 scalar, 1 rvv, 2 both + compare */
+  const float ex[]={20,44,44,20}, ey[]={80,80,100,100};             /* the substation keep-out from the port site */
+  float *px=malloc(4*n),*py=malloc(4*n),*a=malloc(4*n),*b=malloc(4*n); unsigned s=42;
+  for(int i=0;i<n;i++){ s=s*1664525u+1013904223u; px[i]=(s>>8)%24000/100.f; s=s*1664525u+1013904223u; py[i]=(s>>8)%17000/100.f; }
+  if(mode==0||mode==2) sdf_scalar(px,py,a,n,ex,ey,4);
+  if(mode==1||mode==2) sdf_rvv(px,py,b,n,ex,ey,4);
+  if(mode==2){ float m=0; int signs=0; for(int i=0;i<n;i++){ float e=fabsf(a[i]-b[i]); if(e>m)m=e; if((a[i]<0)!=(b[i]<0)) signs++; }
+    printf("n=%d max_abs_diff=%.3g sign_mismatches=%d\n",n,m,signs); }
+  else { volatile float c=0; for(int i=0;i<n;i++) c+= mode==1?b[i]:a[i]; }
+  return 0; }

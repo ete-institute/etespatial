@@ -1,0 +1,5 @@
+kernel,zone_edges,poses,VLEN_bits,scalar_instructions_per_pose,rvv_instructions_per_pose,scalar_instructions_1000_poses,rvv_instructions_1000_poses,reduction_x,max_abs_diff_m_vs_scalar,inside_outside_mismatches,method
+polygon signed distance (verdict core),4,1000,128,155.64,10.31,155625,10410,15.1,1.53e-05,0,"Retired instructions counted in QEMU 8.2 user mode (one instruction per block), RV64GCV, RVV 1.0, GCC 13.3 -O2. Instruction counts, not cycles."
+polygon signed distance (verdict core),4,1000,256,155.64,5.62,155625,5791,27.7,1.53e-05,0,"Retired instructions counted in QEMU 8.2 user mode (one instruction per block), RV64GCV, RVV 1.0, GCC 13.3 -O2. Instruction counts, not cycles."
+polygon signed distance (verdict core),4,1000,512,155.64,3.31,155625,3407,47.0,1.53e-05,0,"Retired instructions counted in QEMU 8.2 user mode (one instruction per block), RV64GCV, RVV 1.0, GCC 13.3 -O2. Instruction counts, not cycles."
+polygon signed distance (verdict core),4,1000,1024,155.64,2.19,155625,2215,71.1,1.53e-05,0,"Retired instructions counted in QEMU 8.2 user mode (one instruction per block), RV64GCV, RVV 1.0, GCC 13.3 -O2. Instruction counts, not cycles."

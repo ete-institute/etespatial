@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# 1) build gem5 once (about 20 min on 32 cores, hours on 2):
+#    git clone https://github.com/gem5/gem5 && cd gem5 && scons build/RISCV/gem5.opt -j$(nproc)
+# 2) cross-compile the kernel (static, RVV 1.0):
+#    riscv64-linux-gnu-gcc -O2 -static -march=rv64gcv -mabi=lp64d ete_sdf_rvv.c -lm -o ete_sdf_rvv
+# 3) sweep. Subtract a poses=1 baseline run to remove setup cost.
+set -e
+G5=${G5:-$HOME/gem5/build/RISCV/gem5.opt}
+echo "cpu,vlen,mode,poses,cycles,insts" > gem5_cycles.csv
+for cpu in minor o3; do for vlen in 128 256 512 1024; do for mode in 0 1; do for n in 1 10000; do
+  out=m5_${cpu}_${vlen}_${mode}_${n}
+  $G5 -d $out ete_se.py --cpu $cpu --vlen $vlen --mode $mode --poses $n >/dev/null
+  cyc=$(grep -m1 'core.numCycles' $out/stats.txt | awk '{print $2}')
+  ins=$(grep -m1 'committedInsts' $out/stats.txt | awk '{print $2}')
+  echo "$cpu,$vlen,$mode,$n,$cyc,$ins" >> gem5_cycles.csv
+done; done; done; done
+echo "cycles per pose = (cycles[n=10000] - cycles[n=1]) / 9999"

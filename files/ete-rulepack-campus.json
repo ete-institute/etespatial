@@ -1,0 +1,614 @@
+{
+ "format": "ete.rulepack.v0",
+ "site": "campus",
+ "units": "m",
+ "rules": [
+  {
+   "id": "river",
+   "layer": "hum",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      -12,
+      621.6
+     ],
+     [
+      168.3,
+      696.2
+     ],
+     [
+      348.7,
+      773.1
+     ],
+     [
+      511,
+      847.7
+     ],
+     [
+      511,
+      992
+     ],
+     [
+      -12,
+      992
+     ]
+    ]
+   },
+   "z": [
+    0,
+    2
+   ],
+   "setback_m": 100,
+   "band_m": 20,
+   "applies": [
+    "robot",
+    "agv"
+   ],
+   "cite": "National Environment (Wetlands, River Banks and Lake Shores Management) Regulations 2000, reg. 29(1) and Sixth Schedule: 100 m from the highest watermark (R. Nile, Lake Victoria to Lake Albert)",
+   "source": "law"
+  },
+  {
+   "id": "dc",
+   "layer": "net",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      179.2,
+      667.3
+     ],
+     [
+      372.7,
+      739.5
+     ],
+     [
+      602.4,
+      698.6
+     ],
+     [
+      580.2,
+      525.5
+     ],
+     [
+      553.1,
+      532.7
+     ],
+     [
+      324.6,
+      590.4
+     ],
+     [
+      270.5,
+      616.8
+     ]
+    ]
+   },
+   "z": [
+    0,
+    18
+   ],
+   "setback_m": 3,
+   "band_m": 4,
+   "applies": [
+    "robot",
+    "agv"
+   ],
+   "cite": "Site security plan: hall stand-off (site document)",
+   "source": "assumed"
+  },
+  {
+   "id": "sub",
+   "layer": "elec",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      580.2,
+      698.6
+     ],
+     [
+      660.1,
+      696.2
+     ],
+     [
+      685.4,
+      487
+     ],
+     [
+      577.2,
+      489.4
+     ]
+    ]
+   },
+   "z": [
+    0,
+    12
+   ],
+   "setback_m": 6,
+   "band_m": 6,
+   "applies": [
+    "robot",
+    "agv",
+    "drone"
+   ],
+   "cite": "Electricity (Safety Code) Regulations 2003, Part IV: work on or near high voltage systems",
+   "source": "assumed"
+  },
+  {
+   "id": "plant",
+   "layer": "eng",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      247.7,
+      723.8
+     ],
+     [
+      377.6,
+      751.5
+     ],
+     [
+      372.7,
+      705.8
+     ],
+     [
+      270.5,
+      679.4
+     ]
+    ]
+   },
+   "z": [
+    0,
+    12
+   ],
+   "setback_m": 10,
+   "band_m": 6,
+   "applies": [
+    "robot",
+    "agv"
+   ],
+   "cite": "Occupational Safety and Health Act 2006: plant and fuel handling",
+   "source": "assumed"
+  },
+  {
+   "id": "innov",
+   "layer": "org",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      231.5,
+      601.2
+     ],
+     [
+      324.6,
+      588
+     ],
+     [
+      565.1,
+      532.7
+     ],
+     [
+      574.1,
+      453.3
+     ],
+     [
+      468.9,
+      412.4
+     ],
+     [
+      355.9,
+      431.7
+     ],
+     [
+      270.5,
+      511
+     ]
+    ]
+   },
+   "z": [
+    0,
+    14
+   ],
+   "setback_m": 2,
+   "band_m": 3,
+   "applies": [
+    "agv"
+   ],
+   "cite": "Site traffic plan: building frontage (site document)",
+   "source": "site"
+  },
+  {
+   "id": "resid",
+   "layer": "hum",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      51.1,
+      588
+     ],
+     [
+      151.5,
+      655.3
+     ],
+     [
+      252.5,
+      624
+     ],
+     [
+      186.4,
+      544.7
+     ],
+     [
+      114.2,
+      547.1
+     ]
+    ]
+   },
+   "z": [
+    0,
+    12
+   ],
+   "setback_m": 5,
+   "band_m": 5,
+   "applies": [
+    "robot",
+    "agv"
+   ],
+   "cite": "Occupational Safety and Health Act 2006: separating machines from people",
+   "source": "assumed"
+  },
+  {
+   "id": "solar",
+   "layer": "carbon",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      13.2,
+      556.7
+     ],
+     [
+      121.4,
+      576
+     ],
+     [
+      199.6,
+      487
+     ],
+     [
+      143.1,
+      378.8
+     ],
+     [
+      48.1,
+      450.9
+     ]
+    ]
+   },
+   "z": [
+    0,
+    5
+   ],
+   "setback_m": 0,
+   "band_m": 2,
+   "applies": [
+    "drone"
+   ],
+   "cite": "Masterplan: canopy height (site document)",
+   "source": "site"
+  },
+  {
+   "id": "green",
+   "layer": "hum",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      114.2,
+      424.4
+     ],
+     [
+      211.6,
+      544.7
+     ],
+     [
+      252.5,
+      559.1
+     ],
+     [
+      324.6,
+      438.9
+     ],
+     [
+      456.9,
+      400.4
+     ],
+     [
+      589.2,
+      460.5
+     ],
+     [
+      655.3,
+      448.5
+     ],
+     [
+      679.4,
+      364.3
+     ],
+     [
+      559.1,
+      282.6
+     ],
+     [
+      625.2,
+      246.5
+     ],
+     [
+      468.9,
+      174.3
+     ],
+     [
+      372.7,
+      114.2
+     ],
+     [
+      324.6,
+      111.8
+     ],
+     [
+      240.5,
+      164.7
+     ],
+     [
+      168.3,
+      282.6
+     ]
+    ]
+   },
+   "z": [
+    0,
+    2
+   ],
+   "setback_m": 0,
+   "band_m": 4,
+   "applies": [
+    "robot",
+    "agv"
+   ],
+   "cite": "National Environment (Wetlands, River Banks and Lake Shores Management) Regulations 2000, Part II: activities in a wetland need a permit",
+   "source": "law"
+  },
+  {
+   "id": "heli",
+   "layer": "sov",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      556.7,
+      383.6
+     ],
+     [
+      655.3,
+      395.6
+     ],
+     [
+      695,
+      300.6
+     ],
+     [
+      578.4,
+      282.6
+     ]
+    ]
+   },
+   "z": [
+    0,
+    60
+   ],
+   "setback_m": 5,
+   "band_m": 10,
+   "applies": [
+    "robot",
+    "agv",
+    "drone"
+   ],
+   "cite": "Civil Aviation (Heliports) Regulations, Part X: obstacle limitation surfaces",
+   "source": "assumed"
+  },
+  {
+   "id": "gate",
+   "layer": "org",
+   "kind": "keepout",
+   "geometry": {
+    "t": "poly",
+    "pts": [
+     [
+      331.9,
+      123.8
+     ],
+     [
+      434.1,
+      135.9
+     ],
+     [
+      446.1,
+      78.2
+     ],
+     [
+      402.8,
+      6
+     ],
+     [
+      354.7,
+      6
+     ]
+    ]
+   },
+   "z": [
+    0,
+    6
+   ],
+   "setback_m": 0,
+   "band_m": 2,
+   "applies": [
+    "drone"
+   ],
+   "cite": "Site security plan (site document)",
+   "source": "site"
+  }
+ ],
+ "hazards": [
+  {
+   "id": "fire",
+   "layer": "hum",
+   "centre": [
+    312.5,
+    715.2
+   ],
+   "t0": 450,
+   "r0": 5,
+   "rate": 0.12,
+   "rmax": 60,
+   "setback_m": 20,
+   "cite": "Occupational Safety and Health Act 2006: emergency procedures",
+   "source": "assumed"
+  }
+ ],
+ "egress": {
+  "nodes": [
+   {
+    "id": "A1",
+    "x": 408.7,
+    "y": 450.8,
+    "assembly": true
+   },
+   {
+    "id": "n1",
+    "x": 408.7,
+    "y": 342.6
+   },
+   {
+    "id": "n2",
+    "x": 384.6,
+    "y": 126.2
+   },
+   {
+    "id": "X1",
+    "x": 378.6,
+    "y": 6,
+    "exit": true
+   },
+   {
+    "id": "n3",
+    "x": 186.3,
+    "y": 222.4
+   },
+   {
+    "id": "X2",
+    "x": 24,
+    "y": 532.5,
+    "exit": true
+   },
+   {
+    "id": "n4",
+    "x": 619,
+    "y": 246.4
+   },
+   {
+    "id": "X3",
+    "x": 691.1,
+    "y": 282.5,
+    "exit": true
+   }
+  ],
+  "edges": [
+   [
+    "A1",
+    "n1"
+   ],
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "X1"
+   ],
+   [
+    "n2",
+    "n3"
+   ],
+   [
+    "n3",
+    "X2"
+   ],
+   [
+    "n1",
+    "n4"
+   ],
+   [
+    "n4",
+    "X3"
+   ]
+  ],
+  "cite": "Occupational Safety and Health Act 2006: means of escape"
+ },
+ "plan": [
+  {
+   "a": "plant",
+   "b": "river",
+   "min_m": 100,
+   "cite": "National Environment (Wetlands, River Banks and Lake Shores Management) Regulations 2000, reg. 29(1) and Sixth Schedule: 100 m from the highest watermark (R. Nile, Lake Victoria to Lake Albert)",
+   "source": "law"
+  },
+  {
+   "a": "dc",
+   "b": "river",
+   "min_m": 100,
+   "cite": "National Environment (Wetlands, River Banks and Lake Shores Management) Regulations 2000, reg. 29(1) and Sixth Schedule: 100 m from the highest watermark (R. Nile, Lake Victoria to Lake Albert)",
+   "source": "law"
+  },
+  {
+   "a": "resid",
+   "b": "river",
+   "min_m": 100,
+   "cite": "National Environment (Wetlands, River Banks and Lake Shores Management) Regulations 2000, reg. 29(1) and Sixth Schedule: 100 m from the highest watermark (R. Nile, Lake Victoria to Lake Albert)",
+   "source": "law"
+  },
+  {
+   "a": "sub",
+   "b": "resid",
+   "min_m": 30,
+   "cite": "Electricity (Safety Code) Regulations 2003; distance from the utility's rules",
+   "source": "assumed"
+  },
+  {
+   "a": "plant",
+   "b": "resid",
+   "min_m": 50,
+   "cite": "Occupational Safety and Health Act 2006; distance from the fire risk assessment",
+   "source": "assumed"
+  },
+  {
+   "a": "heli",
+   "b": "resid",
+   "min_m": 60,
+   "cite": "Civil Aviation (Heliports) Regulations, Part X; distance from the approach surface",
+   "source": "assumed"
+  }
+ ]
+}

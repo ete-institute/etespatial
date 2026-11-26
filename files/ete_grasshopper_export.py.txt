@@ -1,0 +1,33 @@
+# ÉTÈ Spatial · Grasshopper (GHPython) exporter → GeoJSON for Coupling Space Studio
+# Inputs (set type hints in the GHPython component):
+#   curves  : list of closed planar curves (Rhino units = metres)
+#   names   : list of str      layers : list of str (org, eng, elec, carbon, sov, hum, net, bots, hitl, mine)
+#   kinds   : list of str (keepout | keepin)      setbacks : list of float (m)    bands : list of float (m)
+#   z0, z1  : list of float (m)                   cites    : list of str          sources : list of str (law | site | assumed)
+#   path    : str, file to write                  run      : bool
+# Missing list items fall back to the first item, then to defaults.
+import json, Rhino
+def pick(lst, i, d):
+    try:
+        return lst[i] if lst and i < len(lst) and lst[i] is not None else (lst[0] if lst else d)
+    except Exception:
+        return d
+feats = []
+for i, crv in enumerate(curves or []):
+    ok, pl = crv.TryGetPolyline()
+    if not ok:
+        ok, pl = crv.ToPolyline(0.05, 0.05, 0.5, 0).TryGetPolyline()
+    pts = [[round(p.X, 3), round(p.Y, 3)] for p in pl]
+    if pts[0] != pts[-1]:
+        pts.append(pts[0])
+    props = {"name": pick(names, i, "Zone %d" % (i+1)), "layer": pick(layers, i, "org"), "kind": pick(kinds, i, "keepout"),
+             "setback_m": float(pick(setbacks, i, 0)), "band_m": float(pick(bands, i, 2)),
+             "z0": float(pick(z0, i, 0)), "z1": float(pick(z1, i, 20)),
+             "cite": pick(cites, i, "Citation not given"), "source": pick(sources, i, "assumed")}
+    feats.append({"type": "Feature", "properties": props, "geometry": {"type": "Polygon", "coordinates": [pts]}})
+gj = {"type": "FeatureCollection", "features": feats}
+out = json.dumps(gj, indent=1)
+if run and path:
+    with open(path, "w") as f:
+        f.write(out)
+a = out
